@@ -1,0 +1,43 @@
+# Homebrew formula for Layr0 (`ghstparticle/layr0-core`).
+# Install: `brew install ghstparticle/tap/layr0`
+
+class Layr0 < Formula
+  desc "Post-quantum agent identity, local custody daemon, stdio MCP server, and RFC 9421 proxy"
+  homepage "https://layr0.dev"
+  license any_of: ["MIT", "Apache-2.0"]
+  version "0.4.0"
+
+  on_macos do
+    url "https://github.com/ghstparticle/layr0-core/releases/download/layr0-v#{version}/layr0-#{version}-universal-apple-darwin.tar.gz"
+    sha256 "8d4e1e760a7a046c6e3287d1495ed62f9abad519ec8fd824562ffb56bbb4ec20"
+  end
+
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/ghstparticle/layr0-core/releases/download/layr0-v#{version}/layr0-#{version}-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "3c6f753f755e5e6ed00e6ed2c6617ae19f4c86b2ee2b7e87fbf2831fd7b3ea56"
+    else
+      url "https://github.com/ghstparticle/layr0-core/releases/download/layr0-v#{version}/layr0-#{version}-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "cd9b1119bae1cdeb2459e1e04af0e7b3e7ca0f02ed1ce2af8c1ed82910ff8fbe"
+    end
+  end
+
+  def install
+    bin.install "layr0"
+  end
+
+  def caveats
+    <<~EOS
+      Layr0 keeps all private keys strictly in local custody (`layr0 agent`).
+      Quick start:
+        1. Initialize identity:  layr0 init --scid-path
+        2. Publish did:webvh:    layr0 publish
+        3. Start custody daemon: layr0 agent &
+        4. Wire stdio MCP:       layr0 mcp
+    EOS
+  end
+
+  test do
+    assert_match "layr0 #{version}", shell_output("#{bin}/layr0 --version")
+  end
+end
