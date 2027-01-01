@@ -1,28 +1,24 @@
-# Canonical Homebrew formula template for `ghstparticle/homebrew-tap`.
+# Canonical Homebrew formula for `ghstparticle/homebrew-tap`.
 # Install target: `brew install ghstparticle/tap/layr0`
-#
-# Populate the three SHA-256 placeholders from the corresponding `.sha256`
-# assets attached to a `layr0-v<version>` GitHub Release before publishing to
-# `ghstparticle/homebrew-tap` (see `packaging/homebrew/README.md`).
 
 class Layr0 < Formula
-  desc "Post-quantum agent identity, local custody daemon, stdio MCP server, and RFC 9421 proxy"
+  desc "Post-quantum identity and encrypted messaging for AI agents with local keys"
   homepage "https://layr0.dev"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.6.1"
+  version "0.6.2"
 
   on_macos do
     url "https://github.com/ghstparticle/layr0-core/releases/download/layr0-v#{version}/layr0-#{version}-universal-apple-darwin.tar.gz"
-    sha256 "136ce051960af764e1204097f8d5c75fe03f836bfeb757ca4428f0138ff648cf"
+    sha256 "68278417eb6e5da18a0f7e64dc7a57d23e5dc89416755ddfd4aadd7b2a358c59"
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/ghstparticle/layr0-core/releases/download/layr0-v#{version}/layr0-#{version}-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "2b7aad87ad4f24dcf1460d3033087ef0e183687b78585ae46d3aac3e8de09f3d"
+      sha256 "6189a46b1ead22e45e6178633ed188a8f4b8ed4258e26fdf821b3e403fb2bb17"
     else
       url "https://github.com/ghstparticle/layr0-core/releases/download/layr0-v#{version}/layr0-#{version}-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c0fe9b1950ea950bcacd10df1b529c7aa38674ec80a9e53edc02c98039649de9"
+      sha256 "d1ff7e40a997694ca405128c83ee4ac14573af8e2ebc6f177ae5b230b91c10ca"
     end
   end
 
